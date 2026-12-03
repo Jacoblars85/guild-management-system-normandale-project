@@ -18,7 +18,7 @@ class Player {
         int getPlayerLevel() const;
         int getPlayerExperience() const;
 
-        void printPlayer() const;
+        void displayPlayerInfo() const;
 };
 
 #endif

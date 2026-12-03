@@ -2,7 +2,10 @@
 #define GUILD_H
 
 #include <string>
+#include <vector>
+
 #include "Player.h"
+#include "Building.h"
 
 using namespace std;
 
@@ -12,7 +15,10 @@ private:
     string guildName;
     int guildGold;
     int guildPopularity;
+
     Player guildMaster;
+
+    vector<Building> buildings;
 
 public:
     Guild();
@@ -24,6 +30,7 @@ public:
     Player getGuildMaster() const;
 
     void displayGuildInfo() const;
+    void displayBuildings() const;
 };
 
 #endif

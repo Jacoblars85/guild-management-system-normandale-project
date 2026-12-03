@@ -32,3 +32,11 @@ int Player::getPlayerExperience() const
 {
     return playerExperience;
 }
+
+void Player::displayPlayerInfo() const
+{
+    cout << endl;
+    cout << "Player Name: " << playerName << endl;
+    cout << "Player Level: " << playerLevel << endl;
+    cout << "Player Experience: " << playerExperience << endl;
+}
