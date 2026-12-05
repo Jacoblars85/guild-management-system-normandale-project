@@ -22,7 +22,7 @@ private:
 
 public:
     Guild();
-    Guild(string name, Player player);
+    Guild(string name, const Player& player);
 
     string getGuildName() const;
     int getGuildGold() const;

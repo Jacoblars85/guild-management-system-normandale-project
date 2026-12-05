@@ -15,7 +15,7 @@ Guild::Guild()
     buildings.push_back(Building("Training Grounds", 1));
 }
 
-Guild::Guild(string name, Player player)
+Guild::Guild(string name, const Player& player)
 {
     guildName = name;
     guildGold = 1000;
@@ -53,11 +53,12 @@ Player Guild::getGuildMaster() const
 void Guild::displayGuildInfo() const
 {
     cout << endl;
+    cout << "===== Guild Information =====" << endl;
     cout << "Guild Name: " << guildName << endl;
     cout << "Guild Gold: " << guildGold << endl;
     cout << "Guild Popularity: " << guildPopularity << endl;
-    cout << "Guild Master: " << guildMaster.getPlayerName() << endl;
-    cout << "Player Level: " << guildMaster.getPlayerLevel() << endl;
+
+    guildMaster.displayPlayerInfo();
 }
 
 void Guild::displayBuildings() const
@@ -65,7 +66,8 @@ void Guild::displayBuildings() const
     cout << endl;
     cout << "===== Guild Buildings =====" << endl;
 
-    for (int i = 0; i < buildings.size(); i++) {
+    for (int i = 0; i < buildings.size(); i++)
+    {
         buildings[i].displayBuildingInfo();
     }
 }

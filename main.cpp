@@ -11,20 +11,22 @@ int main(void) {
     string newPlayerName;
     string newGuildName;
     int choice1;
-    int menuChoice;
 
     cout << "Are you wanting to create a new or continue with an existing guild?" << endl; 
     cout << "1. New Guild" << endl; 
     cout << "2. Existing Guild " << endl; 
-    cout << "Enter choice: ";
-    cin >> choice1;
-
-    while (choice1 != 1 || choice1 != 2) {
-        cout << "Are you wanting to create a new or continue with an existing guild?" << endl; 
-        cout << "1. New Guild" << endl; 
-        cout << "2. Existing Guild " << endl; 
+ 
+    try {
         cout << "Enter choice: ";
         cin >> choice1;
+
+        if (choice1 != 1 && choice1 != 2)
+        {
+            throw runtime_error("Invalid menu choice.");
+        }
+    }
+    catch (runtime_error& excpt) {
+        cout << excpt.what() << endl;
     }
     
 
@@ -61,65 +63,66 @@ int main(void) {
     cout << "9. Save" << endl;
     cout << "10. Exit" << endl;
 
-    cout << "Enter choice: ";
-    cin >> menuChoice;
+    int menuChoice = 0;
 
-    cout << endl;
+    try {
+        cout << "Enter choice: ";
+        cin >> menuChoice;
 
-    switch (menuChoice) {
-    case 1:
-        // View Guild Information
-        guild.displayGuildInfo();
-        break;
-
-    case 2:
-        // View Guild Buildings
-        guild.displayBuildings();
-        break;
-
-    case 3:
-        // Recruit an Adventurer
-        cout << "Exiting " << guild.getGuildName() << "'s Guild..." << endl;
-        break;
-
-    case 4:
-        // View Adventurer's
-        cout << "Exiting " << guild.getGuildName() << "'s Guild..." << endl;
-        break;
-
-    case 5:
-        // Search for Adventurer
-        cout << "Exiting " << guild.getGuildName() << "'s Guild..." << endl;
-        break;
-
-    case 6:
-        // Generate Quest
-        cout << "Exiting " << guild.getGuildName() << "'s Guild..." << endl;
-        break;
-
-    case 7:
-        // Assign Quest
-        cout << "Exiting " << guild.getGuildName() << "'s Guild..." << endl;
-        break;
-
-    case 8:
-        // View Quest's
-        cout << "Exiting " << guild.getGuildName() << "'s Guild..." << endl;
-        break;
-
-    case 9:
-        // Save
-        cout << "Saving " << guild.getGuildName() << "'s Guild..." << endl;
-        break;
-
-    case 10:
-        // Exit
-        cout << "Exiting " << guild.getGuildName() << "'s Guild..." << endl;
-        break;
-
-    default:
-        cout << "Invalid choice. Please try again." << endl;
+        if (menuChoice < 1 || menuChoice > 10)
+        {
+            throw runtime_error("Invalid menu choice.");
+        }
     }
+    catch (runtime_error& excpt) {
+        cout << excpt.what() << endl;
+    }
+
+        switch (menuChoice)
+        {
+            case 1:
+                guild.displayGuildInfo();
+                break;
+
+            case 2:
+                guild.displayBuildings();
+                break;
+
+            case 3:
+                cout << "Recruit Adventurer" << endl;
+                break;
+
+            case 4:
+                cout << "View Adventurers" << endl;
+                break;
+
+            case 5:
+                cout << "Search Adventurer" << endl;
+                break;
+
+            case 6:
+                cout << "Generate Quest" << endl;
+                break;
+
+            case 7:
+                cout << "Assign Quest" << endl;
+                break;
+
+            case 8:
+                cout << "View Quests" << endl;
+                break;
+
+            case 9:
+                cout << "Save Guild" << endl;
+                break;
+
+            case 10:
+                cout << "Exiting Guild..." << endl;
+                break;
+
+            default:
+                cout << "Invalid choice." << endl;
+        }
 
     return 0;
 }

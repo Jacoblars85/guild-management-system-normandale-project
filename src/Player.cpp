@@ -3,7 +3,6 @@
 
 using namespace std;
 
-
 Player::Player()
 {
     playerName = "Guild Master";
