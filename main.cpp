@@ -34,6 +34,8 @@ int main(void) {
         cout << "Enter the name of your new player: ";
         getline(cin, newPlayerName);
 
+        cout << endl;
+
         cout << "Enter the name of your new guild: ";
         getline(cin, newGuildName);
 
