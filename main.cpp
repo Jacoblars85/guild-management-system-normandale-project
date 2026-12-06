@@ -2,13 +2,14 @@
 #include <iomanip>
 #include <cctype>
 #include <vector>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 #include "Guild.h"
 #include "Player.h"
 
-void displayMainMenu(string guildName)
-{
+void displayMainMenu(string guildName) {
     cout << endl;
     cout << "===== " << guildName << "'s Guild =====" << endl;
     cout << "1. View Guild Information" << endl;
@@ -24,6 +25,7 @@ void displayMainMenu(string guildName)
 }
 
 int main(void) {
+    srand(time(0));
     string newPlayerName;
     string newGuildName;
     int choice1;
@@ -99,23 +101,23 @@ int main(void) {
                 break;
 
             case 4:
-                cout << "View Adventurers" << endl;
+                guild.viewAdventurers();
                 break;
 
             case 5:
-                cout << "Search Adventurer" << endl;
+                guild.searchAdventurer();
                 break;
 
             case 6:
-                cout << "Generate Quest" << endl;
+                guild.generateQuest();
                 break;
 
             case 7:
-                cout << "Assign Quest" << endl;
+                guild.assignQuest();
                 break;
 
             case 8:
-                cout << "View Quests" << endl;
+                guild.viewQuests();
                 break;
 
             case 9:
@@ -127,7 +129,7 @@ int main(void) {
                 break;
         }
 
-        if (menuChoice != 10) {
+        if (menuChoice != 10 && menuChoice != 4) {
         char continueChoice;
 
         cout << endl;

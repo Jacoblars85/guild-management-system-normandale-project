@@ -1,4 +1,3 @@
-
 #ifndef GUILD_H
 #define GUILD_H
 
@@ -8,36 +7,43 @@
 #include "Player.h"
 #include "Building.h"
 #include "Adventurer.h"
+#include "Quest.h"
 
 using namespace std;
 
-class Guild
-{
-private:
-    string guildName;
-    int guildGold;
-    int guildPopularity;
+class Guild {
+    private:
+        string guildName;
+        int guildGold;
+        int guildPopularity;
 
-    Player guildMaster;
+        Player guildMaster;
 
-    vector<Building> buildings;
-    vector<Adventurer> adventurers;
+        vector<Building> buildings;
+        vector<Adventurer> adventurers;
+        vector<Quest> quests;
 
-public:
-    Guild();
-    Guild(string name, Player player);
+    public:
+        Guild();
+        Guild(string name, Player player);
 
-    string getGuildName() const;
-    int getGuildGold() const;
-    int getGuildPopularity() const;
-    Player getGuildMaster() const;
+        string getGuildName() const;
+        int getGuildGold() const;
+        int getGuildPopularity() const;
+        Player getGuildMaster() const;
 
-    void displayGuildInfo() const;
-    void displayBuildings() const;
+        void displayGuildInfo() const;
+        void displayBuildings() const;
 
-    void saveGuild() const;
+        void saveGuild() const;
 
-    void recruitAdventurer();
+        void recruitAdventurer();
+        void viewAdventurers();
+        void searchAdventurer() const;
+
+        void generateQuest();
+        void viewQuests() const;
+        void assignQuest();
 };
 
 #endif
