@@ -7,11 +7,28 @@ using namespace std;
 #include "Guild.h"
 #include "Player.h"
 
+void displayMainMenu(string guildName)
+{
+    cout << endl;
+    cout << "===== " << guildName << "'s Guild =====" << endl;
+    cout << "1. View Guild Information" << endl;
+    cout << "2. View Guild Buildings" << endl;
+    cout << "3. Recruit an Adventurer" << endl;
+    cout << "4. View Adventurers" << endl;
+    cout << "5. Search for Adventurer" << endl;
+    cout << "6. Generate Quest" << endl;
+    cout << "7. Assign Quest" << endl;
+    cout << "8. View Quests" << endl;
+    cout << "9. Save" << endl;
+    cout << "10. Exit" << endl;
+}
+
 int main(void) {
     string newPlayerName;
     string newGuildName;
     int choice1;
 
+    // Start Choice
     cout << "Are you wanting to create a new or continue with an existing guild?" << endl; 
     cout << "1. New Guild" << endl; 
     cout << "2. Existing Guild " << endl; 
@@ -29,17 +46,14 @@ int main(void) {
         cout << excpt.what() << endl;
     }
     
-
     if (choice1 == 1) {
+        cin.ignore();
+
         cout << "Enter the name of your new player: ";
         getline(cin, newPlayerName);
 
-        cout << endl;
-
         cout << "Enter the name of your new guild: ";
         getline(cin, newGuildName);
-
-        
     }
     else if (choice1 == 2) {
         cout << "Enter the name of your existing guild: ";
@@ -48,40 +62,30 @@ int main(void) {
         // open guild.txt file and find existing guild
     }
     
-    
     Player player(newPlayerName);
     Guild guild(newGuildName, player);
 
-    cout << endl;
-    cout << "===== " << guild.getGuildName() << "'s Guild =====" << endl;
-    cout << "1. View Guild Information" << endl;
-    cout << "2. View Guild Buildings" << endl;
-    cout << "3. Recruit an Adventurer" << endl;
-    cout << "4. View Adventurer's" << endl;
-    cout << "5. Search for Adventurer" << endl;
-    cout << "6. Generate Quest" << endl;
-    cout << "7. Assign Quest" << endl;
-    cout << "8. View Quest's" << endl;
-    cout << "9. Save" << endl;
-    cout << "10. Exit" << endl;
-
+    // Menu Functionality
     int menuChoice = 0;
 
-    try {
-        cout << "Enter choice: ";
-        cin >> menuChoice;
+    while (menuChoice != 10) {
+        displayMainMenu(guild.getGuildName());
 
-        if (menuChoice < 1 || menuChoice > 10)
-        {
-            throw runtime_error("Invalid menu choice.");
+        try {
+            cout << endl;
+            cout << "Enter choice: ";
+            cin >> menuChoice;
+
+            if (menuChoice < 1 || menuChoice > 10) {
+                throw runtime_error("Invalid menu choice.");
+            }
         }
-    }
-    catch (runtime_error& excpt) {
-        cout << excpt.what() << endl;
-    }
+        catch (runtime_error& excpt) {
+            cout << excpt.what() << endl;
+            menuChoice = 0;
+        }
 
-        switch (menuChoice)
-        {
+        switch (menuChoice) {
             case 1:
                 guild.displayGuildInfo();
                 break;
@@ -115,16 +119,22 @@ int main(void) {
                 break;
 
             case 9:
-                cout << "Save Guild" << endl;
+                guild.saveGuild();
                 break;
 
             case 10:
                 cout << "Exiting Guild..." << endl;
                 break;
-
-            default:
-                cout << "Invalid choice." << endl;
         }
+
+        if (menuChoice != 10) {
+        char continueChoice;
+
+        cout << endl;
+        cout << "Enter any character to return to the Main Menu: ";
+        cin >> continueChoice;
+    }
+    }
 
     return 0;
 }

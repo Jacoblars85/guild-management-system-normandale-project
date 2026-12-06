@@ -1,5 +1,7 @@
 #include "Guild.h"
 #include <iostream>
+#include <fstream>
+#include <ios>
 
 Guild::Guild()
 {
@@ -15,7 +17,7 @@ Guild::Guild()
     buildings.push_back(Building("Training Grounds", 1));
 }
 
-Guild::Guild(string name, const Player& player)
+Guild::Guild(string name, Player player)
 {
     guildName = name;
     guildGold = 1000;
@@ -59,6 +61,8 @@ void Guild::displayGuildInfo() const
     cout << "Guild Popularity: " << guildPopularity << endl;
 
     guildMaster.displayPlayerInfo();
+
+    
 }
 
 void Guild::displayBuildings() const
@@ -66,8 +70,37 @@ void Guild::displayBuildings() const
     cout << endl;
     cout << "===== Guild Buildings =====" << endl;
 
-    for (int i = 0; i < buildings.size(); i++)
-    {
+    for (int i = 0; i < buildings.size(); i++) {
         buildings[i].displayBuildingInfo();
+    }
+}
+
+void Guild::saveGuild() const
+{
+    ofstream outputFile;
+
+    outputFile.exceptions(ofstream::failbit);
+
+    try
+    {
+        outputFile.open("data/guild.txt");
+
+        outputFile << guildName << endl;
+        outputFile << guildGold << endl;
+        outputFile << guildPopularity << endl;
+        outputFile << guildMaster.getPlayerName() << endl;
+        outputFile << guildMaster.getPlayerLevel() << endl;
+        outputFile << guildMaster.getPlayerExperience() << endl;
+
+        cout << "Guild saved successfully!" << endl;
+    }
+    catch (ios_base::failure& excpt)
+    {
+        cout << "Error saving guild: " << excpt.what() << endl;
+    }
+
+    if (outputFile.is_open())
+    {
+        outputFile.close();
     }
 }
