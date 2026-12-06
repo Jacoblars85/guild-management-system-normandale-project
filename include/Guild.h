@@ -36,6 +36,7 @@ class Guild {
         void displayBuildings() const;
 
         void saveGuild() const;
+        bool loadGuild(string name);
 
         void recruitAdventurer();
         void viewAdventurers();

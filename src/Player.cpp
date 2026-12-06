@@ -15,6 +15,12 @@ Player::Player(string name) {
     playerExperience = 0;
 }
 
+Player::Player(string name, int level, int experience) {
+    playerName = name;
+    playerLevel = level;
+    playerExperience = experience;
+}
+
 string Player::getPlayerName() const {
     return playerName;
 }

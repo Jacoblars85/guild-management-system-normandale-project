@@ -26,28 +26,31 @@ void displayMainMenu(string guildName) {
 
 int main(void) {
     srand(time(0));
+
     string newPlayerName;
     string newGuildName;
     int choice1;
 
+    Guild guild;
+
     // Start Choice
-    cout << "Are you wanting to create a new or continue with an existing guild?" << endl; 
-    cout << "1. New Guild" << endl; 
-    cout << "2. Existing Guild " << endl; 
- 
+    cout << "Are you wanting to create a new or continue with an existing guild?" << endl;
+    cout << "1. New Guild" << endl;
+    cout << "2. Existing Guild" << endl;
+
     try {
         cout << "Enter choice: ";
         cin >> choice1;
 
-        if (choice1 != 1 && choice1 != 2)
-        {
+        if (choice1 != 1 && choice1 != 2) {
             throw runtime_error("Invalid menu choice.");
         }
     }
     catch (runtime_error& excpt) {
         cout << excpt.what() << endl;
+        return 0;
     }
-    
+
     if (choice1 == 1) {
         cin.ignore();
 
@@ -56,16 +59,21 @@ int main(void) {
 
         cout << "Enter the name of your new guild: ";
         getline(cin, newGuildName);
+
+        Player player(newPlayerName);
+        guild = Guild(newGuildName, player);
     }
     else if (choice1 == 2) {
+        cin.ignore();
+
         cout << "Enter the name of your existing guild: ";
         getline(cin, newGuildName);
 
-        // open guild.txt file and find existing guild
+        if (guild.loadGuild(newGuildName) == false) {
+            cout << "Unable to load guild." << endl;
+            return 0;
+        }
     }
-    
-    Player player(newPlayerName);
-    Guild guild(newGuildName, player);
 
     // Menu Functionality
     int menuChoice = 0;
@@ -73,6 +81,7 @@ int main(void) {
     while (menuChoice != 10) {
         displayMainMenu(guild.getGuildName());
 
+        // Enter Menu Choice
         try {
             cout << endl;
             cout << "Enter choice: ";
@@ -126,6 +135,7 @@ int main(void) {
 
             case 10:
                 cout << "Exiting Guild..." << endl;
+                guild.saveGuild();
                 break;
         }
 

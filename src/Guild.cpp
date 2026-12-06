@@ -92,6 +92,68 @@ void Guild::saveGuild() const {
     }
 }
 
+bool Guild::loadGuild(string name) {
+    ifstream inputFile;
+
+    string savedGuildName;
+    string playerName;
+
+    int savedGold;
+    int savedPopularity;
+    int playerLevel;
+    int playerExperience;
+
+    inputFile.exceptions(ifstream::failbit);
+
+    try {
+        inputFile.open("data/guild.txt");
+
+        // Read the saved guild information.
+        getline(inputFile, savedGuildName);
+
+        inputFile >> savedGold;
+        inputFile >> savedPopularity;
+
+        inputFile.ignore();
+
+        getline(inputFile, playerName);
+
+        inputFile >> playerLevel;
+        inputFile >> playerExperience;
+
+        // Check whether this is the guild the user requested.
+        if (savedGuildName != name) {
+            cout << "No saved guild found with that name." << endl;
+
+            inputFile.close();
+            return false;
+        }
+
+        // Restore the saved information.
+        guildName = savedGuildName;
+        guildGold = savedGold;
+        guildPopularity = savedPopularity;
+
+        guildMaster = Player(playerName, playerLevel, playerExperience);
+
+        cout << endl;
+        cout << "Guild loaded successfully!" << endl;
+
+        inputFile.close();
+        return true;
+    }
+    catch (ios_base::failure& excpt) {
+        cout << "Error loading guild: " << excpt.what() << endl;
+
+        if (inputFile.is_open())
+        {
+            inputFile.close();
+        }
+
+        return false;
+    }
+}
+
 void Guild::recruitAdventurer() {
     string adventurerName;
 
