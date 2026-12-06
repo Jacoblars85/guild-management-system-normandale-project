@@ -130,12 +130,12 @@ int main(void) {
         }
 
         if (menuChoice != 10 && menuChoice != 4) {
-        char continueChoice;
+            char continueChoice;
 
-        cout << endl;
-        cout << "Enter any character to return to the Main Menu: ";
-        cin >> continueChoice;
-    }
+            cout << endl;
+            cout << "Enter any character to return to the Main Menu: ";
+            cin >> continueChoice;
+        }
     }
 
     return 0;

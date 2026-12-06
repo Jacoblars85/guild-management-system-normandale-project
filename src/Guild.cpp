@@ -246,22 +246,18 @@ void Guild::generateQuest() {
 }
 
 void Guild::viewQuests() const {
-    int choice = 0;
+    cout << endl;
+    cout << "===== Guild Quests =====" << endl;
 
-    while (choice != 1) {
-        cout << endl;
-        cout << "===== Guild Quests =====" << endl;
+    if (quests.empty()) {
+        cout << "Your guild has no quests available." << endl;
+    }
+    else {
+        for (int i = 0; i < quests.size(); i++) {
+            cout << endl;
+            cout << "Quest #" << i + 1 << endl;
 
-        if (quests.empty()) {
-            cout << "Your guild has no quests available." << endl;
-        }
-        else {
-            for (int i = 0; i < quests.size(); i++) {
-                cout << endl;
-                cout << "Quest #" << i + 1 << endl;
-
-                quests[i].displayQuestInfo();
-            }
+            quests[i].displayQuestInfo();
         }
     }
 }
