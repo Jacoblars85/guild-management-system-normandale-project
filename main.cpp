@@ -29,7 +29,7 @@ int main(void) {
 
     string newPlayerName;
     string newGuildName;
-    int choice1;
+    int initChoice;
 
     Guild guild;
 
@@ -40,9 +40,9 @@ int main(void) {
 
     try {
         cout << "Enter choice: ";
-        cin >> choice1;
+        cin >> initChoice;
 
-        if (choice1 != 1 && choice1 != 2) {
+        if (initChoice != 1 && initChoice != 2) {
             throw runtime_error("Invalid menu choice.");
         }
     }
@@ -51,7 +51,7 @@ int main(void) {
         return 0;
     }
 
-    if (choice1 == 1) {
+    if (initChoice == 1) {
         cin.ignore();
 
         cout << "Enter the name of your new player: ";
@@ -63,7 +63,7 @@ int main(void) {
         Player player(newPlayerName);
         guild = Guild(newGuildName, player);
     }
-    else if (choice1 == 2) {
+    else if (initChoice == 2) {
         cin.ignore();
 
         cout << "Enter the name of your existing guild: ";
