@@ -33,11 +33,12 @@ int main(void) {
 
     Guild guild;
 
-    // Start Choice
+    // Init Choice Options
     cout << "Are you wanting to create a new or continue with an existing guild?" << endl;
     cout << "1. New Guild" << endl;
     cout << "2. Existing Guild" << endl;
 
+    // Init Choice Input
     try {
         cout << "Enter choice: ";
         cin >> initChoice;
@@ -52,6 +53,7 @@ int main(void) {
     }
 
     if (initChoice == 1) {
+        // New Guild
         cin.ignore();
 
         cout << "Enter the name of your new player: ";
@@ -64,6 +66,7 @@ int main(void) {
         guild = Guild(newGuildName, player);
     }
     else if (initChoice == 2) {
+        // Load Existing Guild
         cin.ignore();
 
         cout << "Enter the name of your existing guild: ";

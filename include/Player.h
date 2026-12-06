@@ -2,6 +2,9 @@
 #define PLAYER_H
 
 #include <string>
+#include <iostream>
+
+using namespace std;
 
 class Player {
      private:
@@ -11,10 +14,10 @@ class Player {
 
      public:
      Player();
-     Player(std::string name);
+     Player(string name);
      Player(string name, int level, int experience);
 
-     std::string getPlayerName() const;
+     string getPlayerName() const;
      int getPlayerLevel() const;
      int getPlayerExperience() const;
 
