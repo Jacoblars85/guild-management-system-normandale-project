@@ -1,8 +1,7 @@
 #include "Quest.h"
 #include <iostream>
 
-Quest::Quest(string name, int payment, int difficulty)
-{
+Quest::Quest(string name, int payment, int difficulty) {
     questName = name;
     questPayment = payment;
     questDifficulty = difficulty;
@@ -10,43 +9,35 @@ Quest::Quest(string name, int payment, int difficulty)
     assignedAdventurer = "None";
 }
 
-string Quest::getQuestName() const
-{
+string Quest::getQuestName() const {
     return questName;
 }
 
-int Quest::getQuestPayment() const
-{
+int Quest::getQuestPayment() const {
     return questPayment;
 }
 
-int Quest::getQuestDifficulty() const
-{
+int Quest::getQuestDifficulty() const {
     return questDifficulty;
 }
 
-string Quest::getQuestStatus() const
-{
+string Quest::getQuestStatus() const {
     return questStatus;
 }
 
-string Quest::getAssignedAdventurer() const
-{
+string Quest::getAssignedAdventurer() const {
     return assignedAdventurer;
 }
 
-void Quest::setQuestStatus(string status)
-{
+void Quest::setQuestStatus(string status) {
     questStatus = status;
 }
 
-void Quest::setAssignedAdventurer(string name)
-{
+void Quest::setAssignedAdventurer(string name) {
     assignedAdventurer = name;
 }
 
-void Quest::displayQuestInfo() const
-{
+void Quest::displayQuestInfo() const {
     cout << endl;
     cout << "Quest Name: " << questName << endl;
     cout << "Payment: " << questPayment << " gold" << endl;

@@ -3,22 +3,21 @@
 
 #include <string>
 
-class Player
-{
-private:
-    std::string playerName;
-    int playerLevel;
-    int playerExperience;
+class Player {
+     private:
+     std::string playerName;
+     int playerLevel;
+     int playerExperience;
 
-public:
-    Player();
-    Player(std::string name);
+     public:
+     Player();
+     Player(std::string name);
 
-    std::string getPlayerName() const;
-    int getPlayerLevel() const;
-    int getPlayerExperience() const;
+     std::string getPlayerName() const;
+     int getPlayerLevel() const;
+     int getPlayerExperience() const;
 
-    void displayPlayerInfo() const;
+     void displayPlayerInfo() const;
 };
 
 #endif

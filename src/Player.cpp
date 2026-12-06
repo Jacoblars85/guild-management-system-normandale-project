@@ -3,37 +3,31 @@
 
 using namespace std;
 
-Player::Player()
-{
+Player::Player() {
     playerName = "Guild Master";
     playerLevel = 1;
     playerExperience = 0;
 }
 
-Player::Player(string name)
-{
+Player::Player(string name) {
     playerName = name;
     playerLevel = 1;
     playerExperience = 0;
 }
 
-string Player::getPlayerName() const
-{
+string Player::getPlayerName() const {
     return playerName;
 }
 
-int Player::getPlayerLevel() const
-{
+int Player::getPlayerLevel() const {
     return playerLevel;
 }
 
-int Player::getPlayerExperience() const
-{
+int Player::getPlayerExperience() const {
     return playerExperience;
 }
 
-void Player::displayPlayerInfo() const
-{
+void Player::displayPlayerInfo() const {
     cout << endl;
     cout << "Player Name: " << playerName << endl;
     cout << "Player Level: " << playerLevel << endl;

@@ -4,21 +4,20 @@
 #include <string>
 using namespace std;
 
-class Building
-{
-private:
-    string buildingName;
-    int buildingLevel;
+class Building {
+    private:
+        string buildingName;
+        int buildingLevel;
 
-public:
-    Building(string name, int level);
+    public:
+        Building(string name, int level);
 
-    string getBuildingName() const;
-    int getBuildingLevel() const;
+        string getBuildingName() const;
+        int getBuildingLevel() const;
 
-    void setBuildingLevel(int level);
+        void setBuildingLevel(int level);
 
-    void displayBuildingInfo() const;
+        void displayBuildingInfo() const;
 };
 
 #endif
