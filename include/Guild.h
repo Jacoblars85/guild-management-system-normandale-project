@@ -1,3 +1,4 @@
+
 #ifndef GUILD_H
 #define GUILD_H
 
@@ -6,6 +7,7 @@
 
 #include "Player.h"
 #include "Building.h"
+#include "Adventurer.h"
 
 using namespace std;
 
@@ -19,6 +21,7 @@ private:
     Player guildMaster;
 
     vector<Building> buildings;
+    vector<Adventurer> adventurers;
 
 public:
     Guild();
@@ -33,6 +36,8 @@ public:
     void displayBuildings() const;
 
     void saveGuild() const;
+
+    void recruitAdventurer();
 };
 
 #endif

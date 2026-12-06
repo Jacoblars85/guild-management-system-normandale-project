@@ -104,3 +104,30 @@ void Guild::saveGuild() const
         outputFile.close();
     }
 }
+
+
+void Guild::recruitAdventurer()
+{
+    string adventurerName;
+
+    // Removes the leftover newline from the menu input.
+    cin.ignore();
+
+    cout << endl;
+    cout << "===== Recruit Adventurer =====" << endl;
+
+    cout << "Enter the adventurer's name: ";
+    getline(cin, adventurerName);
+
+    if (adventurerName.empty()) {
+        cout << "Adventurer name cannot be empty." << endl;
+    }
+    else {
+        Adventurer newAdventurer(adventurerName, 1, "D", "Available");
+
+        adventurers.push_back(newAdventurer);
+
+        cout << endl;
+        cout << adventurerName << " has joined your guild!" << endl;
+    }
+}

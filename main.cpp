@@ -95,7 +95,7 @@ int main(void) {
                 break;
 
             case 3:
-                cout << "Recruit Adventurer" << endl;
+                guild.recruitAdventurer();
                 break;
 
             case 4:
