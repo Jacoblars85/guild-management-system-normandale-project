@@ -35,9 +35,6 @@ class Guild {
         void displayGuildInfo() const;
         void displayBuildings() const;
 
-        void saveGuild() const;
-        bool loadGuild(string name);
-
         void recruitAdventurer();
         void viewAdventurers();
         void searchAdventurer() const;
@@ -45,6 +42,15 @@ class Guild {
         void generateQuest();
         void viewQuests() const;
         void assignQuest();
+
+        void saveGuild() const;
+        bool loadGuild(string name);
+
+        void saveAdventurers() const;
+        void loadAdventurers();
+
+        void saveQuests() const;
+        void loadQuests();
 };
 
 #endif

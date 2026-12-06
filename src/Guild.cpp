@@ -17,7 +17,8 @@ Guild::Guild() {
     buildings.push_back(Building("Training Grounds", 1));
 }
 
-Guild::Guild(string name, Player player) {
+Guild::Guild( string name, Player player) {
+
     guildName = name;
     guildGold = 1000;
     guildPopularity = 10;
@@ -63,94 +64,6 @@ void Guild::displayBuildings() const {
 
     for (int i = 0; i < buildings.size(); i++) {
         buildings[i].displayBuildingInfo();
-    }
-}
-
-void Guild::saveGuild() const {
-    ofstream outputFile;
-
-    outputFile.exceptions(ofstream::failbit);
-
-    try {
-        outputFile.open("data/guild.txt");
-
-        outputFile << guildName << endl;
-        outputFile << guildGold << endl;
-        outputFile << guildPopularity << endl;
-        outputFile << guildMaster.getPlayerName() << endl;
-        outputFile << guildMaster.getPlayerLevel() << endl;
-        outputFile << guildMaster.getPlayerExperience() << endl;
-
-        cout << "Guild saved successfully!" << endl;
-    }
-    catch (ios_base::failure& excpt) {
-        cout << "Error saving guild: " << excpt.what() << endl;
-    }
-
-    if (outputFile.is_open()) {
-        outputFile.close();
-    }
-}
-
-bool Guild::loadGuild(string name) {
-    ifstream inputFile;
-
-    string savedGuildName;
-    string playerName;
-
-    int savedGold;
-    int savedPopularity;
-    int playerLevel;
-    int playerExperience;
-
-    inputFile.exceptions(ifstream::failbit);
-
-    try {
-        inputFile.open("data/guild.txt");
-
-        // Read the saved guild information.
-        getline(inputFile, savedGuildName);
-
-        inputFile >> savedGold;
-        inputFile >> savedPopularity;
-
-        inputFile.ignore();
-
-        getline(inputFile, playerName);
-
-        inputFile >> playerLevel;
-        inputFile >> playerExperience;
-
-        // Check whether this is the guild the user requested.
-        if (savedGuildName != name) {
-            cout << "No saved guild found with that name." << endl;
-
-            inputFile.close();
-            return false;
-        }
-
-        // Restore the saved information.
-        guildName = savedGuildName;
-        guildGold = savedGold;
-        guildPopularity = savedPopularity;
-
-        guildMaster = Player(playerName, playerLevel, playerExperience);
-
-        cout << endl;
-        cout << "Guild loaded successfully!" << endl;
-
-        inputFile.close();
-        return true;
-    }
-    catch (ios_base::failure& excpt) {
-        cout << "Error loading guild: " << excpt.what() << endl;
-
-        if (inputFile.is_open())
-        {
-            inputFile.close();
-        }
-
-        return false;
     }
 }
 
@@ -404,4 +317,241 @@ void Guild::assignQuest() {
     cout << endl;
     cout << "Quest successfully assigned!" << endl;
     cout << adventurers[adventurerChoice - 1].getAdventurerName() << " has been assigned to " << quests[questChoice - 1].getQuestName() << "." << endl;
+}
+
+void Guild::saveGuild() const {
+    ofstream outputFile;
+
+    string fileName = "data/" + guildName + "_guild.txt";
+
+    outputFile.exceptions(ofstream::failbit);
+
+    try {
+        outputFile.open(fileName);
+
+        outputFile << guildName << endl;
+        outputFile << guildGold << endl;
+        outputFile << guildPopularity << endl;
+        outputFile << guildMaster.getPlayerName() << endl;
+        outputFile << guildMaster.getPlayerLevel() << endl;
+        outputFile << guildMaster.getPlayerExperience() << endl;
+
+        cout << "Guild saved successfully!" << endl;
+    }
+    catch (ios_base::failure& excpt) {
+        cout << "Error saving guild: " << excpt.what() << endl;
+    }
+
+    if (outputFile.is_open()) {
+        outputFile.close();
+    }
+}
+
+bool Guild::loadGuild(string name) {
+    ifstream inputFile;
+
+    string savedGuildName;
+    string playerName;
+    string fileName = "data/" + name + "_guild.txt";
+
+    int savedGold;
+    int savedPopularity;
+    int playerLevel;
+    int playerExperience;
+
+    inputFile.exceptions(ifstream::failbit);
+
+    try {
+        inputFile.open(fileName);
+
+        getline(inputFile, savedGuildName);
+
+        inputFile >> savedGold;
+        inputFile >> savedPopularity;
+
+        inputFile.ignore();
+
+        getline(inputFile, playerName);
+
+        inputFile >> playerLevel;
+        inputFile >> playerExperience;
+
+        if (savedGuildName != name) {
+            cout << "No saved guild found with that name." << endl;
+            inputFile.close();
+            return false;
+        }
+
+        guildName = savedGuildName;
+        guildGold = savedGold;
+        guildPopularity = savedPopularity;
+
+        guildMaster = Player(playerName, playerLevel, playerExperience);
+
+        cout << endl;
+        cout << "Guild loaded successfully!" << endl;
+
+        inputFile.close();
+        return true;
+    }
+    catch (ios_base::failure& excpt) {
+        cout << "Error loading guild: " << excpt.what() << endl;
+
+        if (inputFile.is_open()) {
+            inputFile.close();
+        }
+
+        return false;
+    }
+}
+
+void Guild::saveAdventurers() const {
+    ofstream outputFile;
+
+    string fileName = "data/" + guildName + "_adventurers.txt";
+
+    outputFile.exceptions(ofstream::failbit);
+
+    try {
+        outputFile.open(fileName);
+
+        for (int i = 0; i < adventurers.size(); i++) {
+            outputFile << adventurers[i].getAdventurerName() << endl;
+            outputFile << adventurers[i].getAdventurerLevel() << endl;
+            outputFile << adventurers[i].getAdventurerRank() << endl;
+            outputFile << adventurers[i].getAdventurerStatus() << endl;
+        }
+
+        cout << "Adventurers saved successfully!" << endl;
+    }
+    catch (ios_base::failure& excpt) {
+        cout << "Error saving adventurers: " << excpt.what() << endl;
+    }
+
+    if (outputFile.is_open()) {
+        outputFile.close();
+    }
+}
+
+void Guild::loadAdventurers() {
+    ifstream inputFile;
+
+    string adventurerName;
+    string adventurerRank;
+    string adventurerStatus;
+    string fileName = "data/" + guildName + "_adventurers.txt";
+
+    int adventurerLevel;
+
+    inputFile.exceptions(ifstream::failbit);
+
+    try {
+        inputFile.open(fileName);
+
+        inputFile.exceptions(ios::goodbit);
+
+        adventurers.clear();
+
+        while (getline(inputFile, adventurerName)) {
+            inputFile >> adventurerLevel;
+            inputFile.ignore();
+
+            getline(inputFile, adventurerRank);
+            getline(inputFile, adventurerStatus);
+
+            Adventurer newAdventurer(
+                adventurerName,
+                adventurerLevel,
+                adventurerRank,
+                adventurerStatus
+            );
+
+            adventurers.push_back(newAdventurer);
+        }
+
+        cout << "Adventurers loaded successfully!" << endl;
+    }
+    catch (ios_base::failure& excpt) {
+        cout << "Error loading adventurers: " << excpt.what() << endl;
+    }
+
+    if (inputFile.is_open()) {
+        inputFile.close();
+    }
+}
+
+void Guild::saveQuests() const {
+    ofstream outputFile;
+
+    string fileName = "data/" + guildName + "_quests.txt";
+
+    outputFile.exceptions(ofstream::failbit);
+
+    try {
+        outputFile.open(fileName);
+
+        for (int i = 0; i < quests.size(); i++) {
+            outputFile << quests[i].getQuestName() << endl;
+            outputFile << quests[i].getQuestPayment() << endl;
+            outputFile << quests[i].getQuestDifficulty() << endl;
+            outputFile << quests[i].getQuestStatus() << endl;
+            outputFile << quests[i].getAssignedAdventurer() << endl;
+        }
+
+        cout << "Quests saved successfully!" << endl;
+    }
+    catch (ios_base::failure& excpt) {
+        cout << "Error saving quests: " << excpt.what() << endl;
+    }
+
+    if (outputFile.is_open()) {
+        outputFile.close();
+    }
+}
+
+void Guild::loadQuests() {
+    ifstream inputFile;
+
+    string questName;
+    string questStatus;
+    string assignedAdventurerName;
+    string fileName = "data/" + guildName + "_quests.txt";
+
+    int questPayment;
+    int questDifficulty;
+
+    inputFile.exceptions(ifstream::failbit);
+
+    try {
+        inputFile.open(fileName);
+
+        inputFile.exceptions(ios::goodbit);
+
+        quests.clear();
+
+        while (getline(inputFile, questName)) {
+            inputFile >> questPayment;
+            inputFile >> questDifficulty;
+            inputFile.ignore();
+
+            getline(inputFile, questStatus);
+            getline(inputFile, assignedAdventurerName);
+
+            Quest newQuest(questName, questPayment, questDifficulty);
+
+            newQuest.setQuestStatus(questStatus);
+            newQuest.setAssignedAdventurer(assignedAdventurerName);
+
+            quests.push_back(newQuest);
+        }
+
+        cout << "Quests loaded successfully!" << endl;
+    }
+    catch (ios_base::failure& excpt) {
+        cout << "Error loading quests: " << excpt.what() << endl;
+    }
+
+    if (inputFile.is_open()) {
+        inputFile.close();
+    }
 }

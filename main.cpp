@@ -134,11 +134,18 @@ int main(void) {
 
             case 9:
                 guild.saveGuild();
+                guild.saveAdventurers();
+                guild.saveQuests();
                 break;
 
             case 10:
-                cout << "Exiting Guild..." << endl;
+                cout << "Saving Guild..." << endl;
+
                 guild.saveGuild();
+                guild.saveAdventurers();
+                guild.saveQuests();
+
+                cout << "Exiting Guild..." << endl;
                 break;
         }
 
