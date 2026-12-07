@@ -76,6 +76,9 @@ int main(void) {
             cout << "Unable to load guild." << endl;
             return 0;
         }
+
+        guild.loadAdventurers();
+        guild.loadQuests();
     }
 
     // Menu Functionality
