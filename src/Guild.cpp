@@ -459,12 +459,7 @@ void Guild::loadAdventurers() {
             getline(inputFile, adventurerRank);
             getline(inputFile, adventurerStatus);
 
-            Adventurer newAdventurer(
-                adventurerName,
-                adventurerLevel,
-                adventurerRank,
-                adventurerStatus
-            );
+            Adventurer newAdventurer(adventurerName, adventurerLevel, adventurerRank, adventurerStatus);
 
             adventurers.push_back(newAdventurer);
         }
